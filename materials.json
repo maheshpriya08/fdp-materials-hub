@@ -16,7 +16,13 @@
       "text": "MASTER PROMPT - Copy & Paste\n\nYou are an expert faculty content creator for Four Quadrant e-content.\nUploaded: Syllabus, Lesson Plan, Ebook, SASTRA Logo.\nUse ONLY uploaded files. Use SASTRA logo in header / PPT slides.\n\nTopic ID: [2.3] Subject: [ ] Semester: [ ]\nIdentify Topic Name and Learning Outcomes from Lesson Plan.\nGenerate for this ONE topic:\n1. Detailed Topic Notes 2. Ready-to-use PPT 3. Activities\n4. Trigger Questions 5. Summary + Mind Map 6. MCQ (15)\n7. Bloom's Taxonomy Questions (12) 8. Use Cases (5)\n9. Cheat Sheet for Exam Revision\n\nOUTPUT FORMAT - COMPULSORY\nGive ALL output in downloadable, EDITABLE format only.\nNotes / Activities / MCQ / Questions: .docx file\nPPT: ready-to-use .pptx file, 12-15 slides, 16:9, speaker notes\nCheat Sheet: .docx / .pdf\nDo NOT give only chat text / table. Give download links.\nFile name: TopicID_TopicName\n\nREVIEW BEFORE GENERATING - COMPULSORY\nBefore generating final output, review carefully:\n- Technical correctness as per ebook\n- Grammar and spelling\n- Numeric computations, formulas, units, answers\n- Alignment, headings, numbering, table / slide alignment\n- MCQ answer key and Bloom's level matching\nCorrect all errors, then only generate final files.\n\nPrepared by: Prof. B. Santhi, SRC, SASTRA, Kumbakonam | shanthi@cse.sastra.edu"
     }
   ],
-  "pdfs": [],
+  "pdfs": [
+    {
+      "title": "Sample Book: Deep Learning - Ian Goodfellow, Yoshua Bengio, Aaron Courville",
+      "description": "Official free online version of the book (deeplearningbook.org). Use this as the sample ebook with the Four Quadrant master prompt.",
+      "url": "https://www.deeplearningbook.org/"
+    }
+  ],
   "links": [],
   "sessions": []
 }
