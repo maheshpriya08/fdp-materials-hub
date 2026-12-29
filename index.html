@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Course Planner</title>
-<meta name="description" content="All FDP materials in one place: prompts, PDFs, important links and session resources.">
+<title>Course Material Prompt Builder</title>
+<meta name="description" content="Fill your course details once, pick a prompt, and open it directly in ChatGPT, Gemini or Claude.">
 <style>
   :root{--navy:#101d42;--gold:#c9a227;--bg:#f6f7fb;--card:#fff;--text:#17203a;--muted:#667085;--line:#e4e7f0}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
   header{position:relative;background:linear-gradient(135deg,var(--navy),#1d2f66);color:#fff;padding:34px 20px 28px;text-align:center}
-  .top-logo{position:absolute;top:14px;left:14px;width:min(220px,42vw);background:#fff;border-radius:10px;padding:6px 8px}
-  @media(max-width:560px){header{padding-top:86px}.top-logo{width:170px}}
+  .top-logo{display:block;margin:0 auto 14px;width:min(300px,70vw);background:#fff;border-radius:10px;padding:6px 8px}
+  .prof{position:absolute;top:16px;right:18px;text-align:right;font-size:14px;color:#d8def2;line-height:1.5}
+  .prof b{color:#fff}
+  @media(max-width:700px){.prof{position:static;text-align:center;margin-bottom:12px}}
   header h1{margin:0 0 8px;font-size:clamp(26px,6vw,40px)} header p{margin:0;color:#d8def2}
   .badge{display:inline-block;margin-bottom:12px;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;color:#f3d97b;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
   main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
@@ -40,15 +42,16 @@
 </head>
 <body>
 <header>
+  <div class="prof"><b>Prof. B. Santhi</b><br>shanthi@cse.sastra.ac.in</div>
   <img class="top-logo logo-preview" data-src="files/sastra-logo.jpg.b64.txt" alt="SASTRA Deemed to be University">
-  <span class="badge">SRC</span>
+  <span class="badge">Srinivasa Ramanujan Centre, Kumbakonam</span>
   <h1>Course Material Prompt Builder</h1>
-  <p>Fill your course details once, pick a prompt, and open it directly in ChatGPT, Gemini or Claude..</p>
+  <p>Fill your course details once, pick a prompt, and open it directly in ChatGPT, Gemini or Claude.</p>
 </header>
 <main>
   <div class="builder" id="builder"></div>
 </main>
-<footer>Srinivasa Ramanujan Centre, SASTRA Deemed University, Kumbakonam.</footer>
+<footer>Srinivasa Ramanujan Centre, SASTRA Deemed University, Kumbakonam</footer>
 <script>
 const SECTIONS=[
  {id:'prompts',title:'Prompts',sub:'Copy-ready prompts shared during the FDP.',empty:'No prompts yet. Prompts shared in the sessions will appear here.'},
@@ -159,7 +162,7 @@ function renderBuilder(){
   const saved=JSON.parse(localStorage.getItem('fdpBuilder')||'{}');
   document.getElementById('builder').innerHTML=`
    <h2>Prompt Builder</h2>
-   <p class="sub">Fill your details once. Pick a prompt. Your ready-to-use prompt appears below \u2014 copy it or open it directly in ChatGPT / Gemini / Claude.</p>
+   <p class="sub">Fill your details once. Pick a prompt. Your ready-to-use prompt appears below \u2014 copy it or open it directly in ChatGPT / Gemini / Claude. No PDF needed.</p>
    <div class="grid">${FIELDS.map(([id,label,ph])=>`<label>${label}<input id="f_${id}" placeholder="${ph}" value="${esc(saved[id]||'')}" oninput="saveBuilder()"></label>`).join('')}</div>
    <div class="pcards">${BUILDER_PROMPTS.map(p=>`<button class="pcard ${selectedPrompt===p.id?'active':''}" onclick="selectedPrompt=${p.id};renderBuilder()"><b>${p.title}</b><span>${p.desc}</span></button>`).join('')}</div>
    <textarea id="readyPrompt" readonly></textarea>
