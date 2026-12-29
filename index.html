@@ -47,8 +47,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function itemHtml(sec,it){
   let action='';
   if(sec==='prompts'&&it.text)action=`<button class="btn" onclick="copyText(this)" data-text="${esc(it.text)}">Copy prompt</button>`;
-  else if(it.url)action=`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener" ${it.url.startsWith('data:')||it.url.startsWith('files/')?`download="${esc(it.filename||'')}"`:''}>${sec==='pdfs'?'Download':'Open link'}</a>`;
-  const preview=it.url&&it.url.startsWith('data:image')?`<img src="${esc(it.url)}" alt="${esc(it.title||'')}" style="max-width:100%;border:1px solid var(--line);border-radius:10px;margin-bottom:10px">`:'';
+  else if(it.url&&it.url.endsWith('.b64.txt'))action=`<button class="btn" onclick="downloadB64(this,'${esc(it.url)}','${esc(it.filename||'download')}')">Download</button>`;
+  else if(it.url)action=`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener" ${it.url.startsWith('files/')?`download="${esc(it.filename||'')}"`:''}>${sec==='pdfs'?'Download':'Open link'}</a>`;
+  const preview=it.filename==='sastra-logo.jpg'?`<img class="logo-preview" data-src="${esc(it.url)}" alt="SASTRA Logo" style="max-width:100%;border:1px solid var(--line);border-radius:10px;margin-bottom:10px">`:'';
   return `<div class="item"><h3>${esc(it.title||'Untitled')}</h3>${it.description?`<p>${esc(it.description)}</p>`:''}${preview}${sec==='prompts'&&it.text?`<p>${esc(it.text)}</p>`:''}${action}</div>`;
 }
 function render(){
@@ -59,12 +60,30 @@ function render(){
     return `<section><h2>${s.title}</h2><p class="sub">${s.sub}</p>${items.length?items.map(it=>itemHtml(s.id,it)).join(''):`<div class="empty">${s.empty}</div>`}</section>`;
   }).join('');
 }
+async function downloadB64(btn,url,filename){
+  btn.textContent='Downloading...';
+  try{
+    const b64=(await (await fetch(url)).text()).trim();
+    const bin=atob(b64),bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([bytes]));a.download=filename;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    btn.textContent='Downloaded ✓';
+  }catch(e){btn.textContent='Download failed';}
+  setTimeout(()=>btn.textContent='Download',2000);
+}
+async function loadLogoPreviews(){
+  for(const img of document.querySelectorAll('.logo-preview')){
+    try{const b64=(await (await fetch(img.dataset.src)).text()).trim();img.src='data:image/jpeg;base64,'+b64;}catch(e){}
+  }
+}
 async function copyText(btn){
   try{await navigator.clipboard.writeText(btn.dataset.text);btn.textContent='Copied ✓';}
   catch(e){btn.textContent='Copy failed';}
   setTimeout(()=>btn.textContent='Copy prompt',1800);
 }
-fetch('materials.json').then(r=>r.ok?r.json():{}).then(d=>{data={...data,...d};render();}).catch(render);
+fetch('materials.json').then(r=>r.ok?r.json():{}).then(d=>{data={...data,...d};render();loadLogoPreviews();}).catch(render);
 render();
 </script>
 </body>
