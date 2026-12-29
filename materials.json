@@ -129,6 +129,10 @@
     {
       "title": "Prompt 2 · How to Create (Step-by-Step)",
       "description": "1) Open ChatGPT / Meta AI / Gemini. 2) Upload Syllabus + Lesson Plan + Ebook + SASTRA Logo (all available in PDFs & Files above). 3) Copy Prompt 3 (Four Quadrant Master Prompt) from Prompts section and paste. 4) Change Topic ID, Subject, Semester. Example: Topic ID: 1.5, Subject: Neural Networks & Deep Learning. 5) Download editable files: Notes, PPT, Activities, Trigger Questions, Summary + Mind Map, MCQ, Bloom's Questions, Use Cases, Cheat Sheet. For next topic, type only: Topic ID: 2.4 - Generate all 9 items as per master prompt."
+    },
+    {
+      "title": "Placeholders - What Every Teacher Must Change",
+      "description": "Prompt 1: Upload YOUR syllabus + SASTRA Logo. No text placeholder - AI reads Subject, Course Code, Credits, COs, Units, Topics from your syllabus. Prompt 2 (Guide): Nothing to change, just follow steps. Prompt 3: Change only 3 placeholders - Topic ID: [your topic, e.g. 2.3], Subject: [your subject name], Semester: [your semester]. Also upload YOUR Syllabus + Lesson Plan + Ebook + SASTRA Logo. Everything else (topic name, learning outcomes, hours) AI takes from uploaded files."
     }
   ]
 }
