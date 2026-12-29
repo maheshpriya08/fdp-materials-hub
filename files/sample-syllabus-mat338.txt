@@ -1,0 +1,120 @@
+Course Code: MAT338                                                                 L T     P    C
+                                                                                    4 0     2    5
+
+                           NEURAL NETWORKS & DEEP LEARNING
+
+Course Objectives:
+The course aims to train the learner to:
+
+          Build a rigorous mathematical foundation for neural networks, emphasizing high-
+           dimensional geometry and function approximation.
+          Understand and apply optimization algorithms for training deep models, including
+           gradient descent and backpropagation.
+          Analyze regularization techniques and generalization behavior to explain robustness
+           and overfitting in deep networks.
+          Study and implement key neural network architectures—from multilayer perceptrons
+           to convolutional neural networks—linking theory with practice.
+
+UNIT I: Fundamentals of Neural Networks                                               12 Periods
+Neuron model and biological inspiration. Formal definition of an artificial neuron; activation
+functions (sigmoid, ReLU, tanh and their characteristics). Perceptron learning rule and logistic
+regression as a single-layer neural network. Loss functions (mean squared error, cross-
+entropy) for regression and classification. Introduction to computational graphs for representing
+model computations.
+
+UNIT II: Training Deep Networks                                                            12 Periods
+Multilayer Perceptrons (MLPs) and network architectures. Backpropagation algorithm derivation:
+chain rule of calculus applied to compute gradients in layered networks. Gradient descent variants
+(batch vs. stochastic vs. mini-batch) and their mathematical convergence properties. Initialization
+strategies and their effect on training (Xavier/He initialization). Practice problem: derive backprop
+for a 2-layer MLP by hand for a simple dataset.
+
+UNIT III: Optimization and Regularization                                               12 Periods
+Deeper dive into optimization algorithms: Momentum, Nesterov accelerated gradient, RMSProp,
+Adam – understanding the math behind each optimizer and when to use them.
+Learning rate scheduling and tuning. Problems of vanishing/exploding gradients in deep
+networks; solutions like activation function choice and batch normalization (mean-variance
+normalization across mini-batch).Regularization techniques: L1/L2 weight penalties
+(connection to sparsity and ridge regression), dropout (with probabilistic interpretation), and data
+augmentation. Bias–variance trade-off in deep learning models.
+
+UNIT IV: Convolution Neural Networks (CNNs)                                          12 Periods
+Motivation for convolution (parameter sharing for grid-structured data like images).
+Convolution operation as cross-correlation; kernels/filters and feature maps. Pooling layers and
+their effect on translational invariance. Example CNN architectures (LeNet, AlexNet) and their
+breakthroughs. Mathematical analysis of convolution (dimensions, stride, padding) and the effect
+on output sizes. Concept of receptive fields.
+UNIT V: Training Deep Learning Models & Case Studies                                   12 Periods
+End-to-end training pipeline: data preprocessing, weight initialization, forward pass, back
+propagation, and evaluation metrics (accuracy, precision/recall for classification). Discussion of
+hardware considerations (GPU vs CPU for large matrix operations). Case study: build and train a
+small deep network for a practical task (e.g., handwritten digit classification or simple image
+recognition). Analyze training curves (learning curves) to diagnose issues. Introduction to using a
+framework (PyTorch or Tensor Flow) – defining models, auto-differentiation, and debugging
+common errors. This unit consolidates the theory in a practical context, preparing students for
+more complex architectures in subsequent courses.
+
+Laboratory: Deep Learning Lab – In the 2-hour weekly lab, learners will implement neural
+networks both from scratch and using deep learning libraries. Early labs focus on coding a
+multilayer perceptron for a small dataset without high-level library support (to appreciate the math
+of back propagation). Later labs involve using PyTorch/Tensor Flow to experiment with CNNs.
+Sample lab assignments: implement and visualize different activation functions; train a 3-layer
+MLP on a toy dataset using only numpy (manual backprop); use PyTorch to build a CNN for
+CIFAR-10 dataset and experiment with hyper parameters. One lab will involve reading a research
+paper excerpt (e.g. a section of a seminal Deep Learning paper) and relating it to the implemented
+models, to build scholarly understanding. Lab evaluation will include coding style, result analysis,
+and a short report on findings for each experiment.
+
+REFERENCES
+
+     1. Goodfellow, Ian, Deep Learning, MIT Press, 1st Edition, 2016.
+     2. Nielsen, Michael A., Neural Networks and Deep Learning, Determination Press (Online
+        Publication), 1st Edition, 2015.
+     3. Rumelhart, David E., Learning Representations by Back-Propagating Errors, Nature
+        Publishing Group, Original Research Paper, 1986.
+     4. Li, Fei-Fei (et al., Stanford University), CS231n: Convolutional Neural Networks for Visual
+        Recognition, Stanford University Online Notes, Course Edition, Latest Revision 2017–
+        2018
+     5. Indian Institute of Science (IISc), Pattern Recognition and Neural Networks (Course
+        Material), Department of Mathematics & Computing, Elective Course Reference, Current
+        Curriculum.
+
+     ONLINE MATERIAL
+1.     https://nptel.ac.in/courses/117105084
+2.     https://onlinecourses.nptel.ac.in/noc20_cs62/preview
+Course Outcomes:
+Upon successful completion of this course, the learner will be able to:
+
+  Unit I    Explain the core concepts of neural networks (weights, biases, activation functions)
+            and the universal approximation capability of multi-layer networks
+  Unit II Derive and apply the back propagation algorithm for computing gradients in deep
+            networks, understanding the role of calculus in updating parameters
+  Unit III Analyze the training process in terms of loss landscapes and optimization, comparing
+           algorithms like stochastic gradient descent, momentum, and Adam for convergence
+           behavior.
+
+  Unit IV Implement neural networks from scratch and using a deep learning framework
+          (PyTorch/TensorFlow), and evaluate their performance on benchmark datasets (e.g.,
+          MNIST image classification).
+
+   Unit V Discuss issues such as overfitting and generalization, and apply regularization
+          techniques (L2 norm, dropout, batch normalization) to improve network generalization.
+
+
+
+COURSE LEARNING OUTCOMES
+Upon successful completion of the course, the student will be able to:
+ CO                             COURSE OUTCOME                                KNOWLEDGE
+ NO.                                                                            LEVEL
+ CO 1.   Explain the mathematical principles underlying neural networks,          K3
+         including high-dimensional representations and function
+         approximation.
+ CO 2.   Implement and analyze training algorithms such as gradient               K3
+         descent and back propagation for deep neural networks.
+ CO 3.   Evaluate the impact of regularization techniques on generalization,      K3
+         stability, and model performance.
+ CO 4.   Design and implement neural network architectures (MLP and               K3
+         CNN) and justify their effectiveness from a theoretical perspective.
+ CO 5.   Critically assess theoretical and empirical results in deep learning     K3
+         literature to understand why deep networks succeed in practice.
+

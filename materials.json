@@ -21,6 +21,11 @@
       "title": "Sample Book: Deep Learning - Ian Goodfellow, Yoshua Bengio, Aaron Courville",
       "description": "Official free online version of the book (deeplearningbook.org). Use this as the sample ebook with the Four Quadrant master prompt.",
       "url": "https://www.deeplearningbook.org/"
+    },
+    {
+      "title": "Sample Syllabus: MAT338 - Neural Networks & Deep Learning",
+      "description": "Sample syllabus file (text version, 5 credits). Download and upload this with the Lesson Plan master prompt.",
+      "url": "files/sample-syllabus-mat338.txt"
     }
   ],
   "links": [],
