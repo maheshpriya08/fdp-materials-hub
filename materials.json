@@ -70,5 +70,10 @@
     }
   ],
   "links": [],
-  "sessions": []
+  "sessions": [
+    {
+      "title": "Prompt 2 · How to Create (Step-by-Step)",
+      "description": "1) Open ChatGPT / Meta AI / Gemini. 2) Upload Syllabus + Lesson Plan + Ebook + SASTRA Logo (all available in PDFs & Files above). 3) Copy Prompt 3 (Four Quadrant Master Prompt) from Prompts section and paste. 4) Change Topic ID, Subject, Semester. Example: Topic ID: 1.5, Subject: Neural Networks & Deep Learning. 5) Download editable files: Notes, PPT, Activities, Trigger Questions, Summary + Mind Map, MCQ, Bloom's Questions, Use Cases, Cheat Sheet. For next topic, type only: Topic ID: 2.4 - Generate all 9 items as per master prompt."
+    }
+  ]
 }
