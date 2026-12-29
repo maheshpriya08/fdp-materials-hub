@@ -47,8 +47,6 @@
 </header>
 <main>
   <div class="builder" id="builder"></div>
-  <nav id="filters"></nav>
-  <div id="sections"></div>
 </main>
 <footer>Materials will be added here as sessions progress. Bookmark this page.</footer>
 <script>
@@ -68,15 +66,7 @@ function itemHtml(sec,it){
   const preview=it.filename==='sastra-logo.jpg'?`<img class="logo-preview" data-src="${esc(it.url)}" alt="SASTRA Logo" style="max-width:100%;border:1px solid var(--line);border-radius:10px;margin-bottom:10px">`:'';
   return `<div class="item"><h3>${esc(it.title||'Untitled')}</h3>${it.description?`<p>${esc(it.description)}</p>`:''}${preview}${sec==='prompts'&&it.text?`<p>${esc(it.text)}</p>`:''}${action}</div>`;
 }
-function render(){
-  document.getElementById('filters').innerHTML=['all',...SECTIONS.map(s=>s.id)].map(id=>
-    `<button class="${filter===id?'active':''}" onclick="filter='${id}';render()">${id==='all'?'All':SECTIONS.find(s=>s.id===id).title}</button>`).join('');
-  document.getElementById('sections').innerHTML=SECTIONS.filter(s=>filter==='all'||filter===s.id).map(s=>{
-    const items=data[s.id]||[];
-    return `<section><h2>${s.title}</h2><p class="sub">${s.sub}</p>${items.length?items.map(it=>itemHtml(s.id,it)).join(''):`<div class="empty">${s.empty}</div>`}</section>`;
-  }).join('');
-  loadLogoPreviews();
-}
+function render(){loadLogoPreviews();}
 async function downloadB64(btn,url,filename){
   btn.textContent='Downloading...';
   try{
@@ -217,7 +207,7 @@ async function openAI(which){
 }
 renderBuilder();
 
-fetch('materials.json').then(r=>r.ok?r.json():{}).then(d=>{data={...data,...d};render();loadLogoPreviews();}).catch(render);
+
 render();loadLogoPreviews();
 </script>
 </body>
