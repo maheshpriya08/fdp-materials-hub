@@ -173,6 +173,10 @@ function renderBuilder(){
    <div class="grid">${FIELDS.map(([id,label,ph])=>`<label>${label}<input id="f_${id}" placeholder="${ph}" value="${esc(saved[id]||'')}" oninput="saveBuilder()"></label>`).join('')}</div>
    <div class="pcards">${BUILDER_PROMPTS.map(p=>`<button class="pcard ${selectedPrompt===p.id?'active':''}" onclick="selectedPrompt=${p.id};renderBuilder()"><b>${p.title}</b><span>${p.desc}</span></button>`).join('')}</div>
    <textarea id="readyPrompt" readonly></textarea>
+   <label style="display:block;margin-top:14px;font-size:13px;color:var(--muted)">Syllabus PDF (select here, attach in AI chat)
+     <input type="file" id="syllabusFile" accept=".pdf,.doc,.docx" style="display:block;margin-top:6px" onchange="syllabusChosen(this)">
+   </label>
+   <p class="sub" id="syllabusNote" style="margin-top:6px"></p>
    <div class="actions">
      <button class="btn" onclick="copyReady(this)">Copy prompt</button>
      <button class="btn alt" onclick="openAI('chatgpt')">Open in ChatGPT</button>
@@ -195,8 +199,17 @@ async function copyReady(btn){
   catch(e){btn.textContent='Copy failed';}
   setTimeout(()=>btn.textContent='Copy prompt',1800);
 }
+let syllabusName='';
+function syllabusChosen(input){
+  syllabusName=input.files[0]?.name||'';
+  document.getElementById('syllabusNote').textContent=syllabusName?('Selected: '+syllabusName+' \u2014 AI chat open aanadhum indha file-a attach pannunga. Browser security nala file-a automatic-a AI site-ku anuppa mudiyadhu.'):'';
+}
 async function openAI(which){
   const text=document.getElementById('readyPrompt').value;
+  if(/\[(code|course|coordinator|sem|year|credits|topicId|topic)\]/.test(text)){
+    alert('First unga details ellam fill pannunga \u2014 sila fields empty-a irukku, adhaan placeholder-a pogudhu.');
+    return;
+  }
   try{await navigator.clipboard.writeText(text);}catch(e){}
   const q=encodeURIComponent(text);
   const urls={chatgpt:'https://chatgpt.com/?q='+q,claude:'https://claude.ai/new?q='+q,gemini:'https://gemini.google.com/app'};
