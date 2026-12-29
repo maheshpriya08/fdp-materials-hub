@@ -47,7 +47,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function itemHtml(sec,it){
   let action='';
   if(sec==='prompts'&&it.text)action=`<button class="btn" onclick="copyText(this)" data-text="${esc(it.text)}">Copy prompt</button>`;
-  else if(it.url)action=`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener" ${it.url.startsWith('data:')||it.url.startsWith('files/')?'download':''}>${sec==='pdfs'?'Download':'Open link'}</a>`;
+  else if(it.url)action=`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener" ${it.url.startsWith('data:')||it.url.startsWith('files/')?`download="${esc(it.filename||'')}"`:''}>${sec==='pdfs'?'Download':'Open link'}</a>`;
   const preview=it.url&&it.url.startsWith('data:image')?`<img src="${esc(it.url)}" alt="${esc(it.title||'')}" style="max-width:100%;border:1px solid var(--line);border-radius:10px;margin-bottom:10px">`:'';
   return `<div class="item"><h3>${esc(it.title||'Untitled')}</h3>${it.description?`<p>${esc(it.description)}</p>`:''}${preview}${sec==='prompts'&&it.text?`<p>${esc(it.text)}</p>`:''}${action}</div>`;
 }
