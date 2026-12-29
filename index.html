@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDP Materials Hub</title>
+<meta name="description" content="All FDP materials in one place: prompts, PDFs, important links and session resources.">
+<style>
+  :root{--navy:#101d42;--gold:#c9a227;--bg:#f6f7fb;--card:#fff;--text:#17203a;--muted:#667085;--line:#e4e7f0}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{background:linear-gradient(135deg,var(--navy),#1d2f66);color:#fff;padding:34px 20px 28px;text-align:center}
+  header h1{margin:0 0 8px;font-size:clamp(26px,6vw,40px)} header p{margin:0;color:#d8def2}
+  .badge{display:inline-block;margin-bottom:12px;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;color:#f3d97b;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 20px}
+  nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer}
+  nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+  section h2{margin:0 0 6px;font-size:21px} section .sub{margin:0 0 14px;color:var(--muted)}
+  .empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+  .item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .item h3{margin:0 0 6px;font-size:16px}.item p{margin:0 0 10px;color:var(--muted);white-space:pre-wrap}
+  .btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:14px;cursor:pointer;text-decoration:none}
+  .btn:active{transform:scale(.98)} footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">FDP</span>
+  <h1>FDP Materials Hub</h1>
+  <p>All FDP materials in one place — prompts, PDFs, links &amp; session resources.</p>
+</header>
+<main>
+  <nav id="filters"></nav>
+  <div id="sections"></div>
+</main>
+<footer>Materials will be added here as sessions progress. Bookmark this page.</footer>
+<script>
+const SECTIONS=[
+ {id:'prompts',title:'Prompts',sub:'Copy-ready prompts shared during the FDP.',empty:'No prompts yet. Prompts shared in the sessions will appear here.'},
+ {id:'pdfs',title:'PDFs & Files',sub:'Slides, handouts and documents to download.',empty:'No files yet. PDFs and materials will appear here.'},
+ {id:'links',title:'Important Links',sub:'Tools and websites mentioned in the sessions.',empty:'No links yet. Important links will appear here.'},
+ {id:'sessions',title:'Sessions',sub:'Session-wise resources and notes.',empty:'No sessions added yet. Session resources will appear here.'}
+];
+let data={prompts:[],pdfs:[],links:[],sessions:[]},filter='all';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function itemHtml(sec,it){
+  let action='';
+  if(sec==='prompts'&&it.text)action=`<button class="btn" onclick="copyText(this)" data-text="${esc(it.text)}">Copy prompt</button>`;
+  else if(it.url)action=`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${sec==='pdfs'?'Download':'Open link'}</a>`;
+  return `<div class="item"><h3>${esc(it.title||'Untitled')}</h3>${it.description?`<p>${esc(it.description)}</p>`:''}${sec==='prompts'&&it.text?`<p>${esc(it.text)}</p>`:''}${action}</div>`;
+}
+function render(){
+  document.getElementById('filters').innerHTML=['all',...SECTIONS.map(s=>s.id)].map(id=>
+    `<button class="${filter===id?'active':''}" onclick="filter='${id}';render()">${id==='all'?'All':SECTIONS.find(s=>s.id===id).title}</button>`).join('');
+  document.getElementById('sections').innerHTML=SECTIONS.filter(s=>filter==='all'||filter===s.id).map(s=>{
+    const items=data[s.id]||[];
+    return `<section><h2>${s.title}</h2><p class="sub">${s.sub}</p>${items.length?items.map(it=>itemHtml(s.id,it)).join(''):`<div class="empty">${s.empty}</div>`}</section>`;
+  }).join('');
+}
+async function copyText(btn){
+  try{await navigator.clipboard.writeText(btn.dataset.text);btn.textContent='Copied ✓';}
+  catch(e){btn.textContent='Copy failed';}
+  setTimeout(()=>btn.textContent='Copy prompt',1800);
+}
+fetch('materials.json').then(r=>r.ok?r.json():{}).then(d=>{data={...data,...d};render();}).catch(render);
+render();
+</script>
+</body>
+</html>
