@@ -202,12 +202,12 @@ async function copyReady(btn){
 let syllabusName='';
 function syllabusChosen(input){
   syllabusName=input.files[0]?.name||'';
-  document.getElementById('syllabusNote').textContent=syllabusName?('Selected: '+syllabusName+' \u2014 AI chat open aanadhum indha file-a attach pannunga. Browser security nala file-a automatic-a AI site-ku anuppa mudiyadhu.'):'';
+  document.getElementById('syllabusNote').textContent=syllabusName?('Selected: '+syllabusName+' \u2014 Please attach this file in the AI chat after it opens. For browser security reasons, the file cannot be sent to the AI site automatically.'):'';
 }
 async function openAI(which){
   const text=document.getElementById('readyPrompt').value;
   if(/\[(code|course|coordinator|sem|year|credits|topicId|topic)\]/.test(text)){
-    alert('First unga details ellam fill pannunga \u2014 sila fields empty-a irukku, adhaan placeholder-a pogudhu.');
+    alert('Please fill in all your details first \u2014 some fields are empty, so placeholders would be sent instead.');
     return;
   }
   try{await navigator.clipboard.writeText(text);}catch(e){}
