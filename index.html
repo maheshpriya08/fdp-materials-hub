@@ -8,7 +8,9 @@
 <style>
   :root{--navy:#101d42;--gold:#c9a227;--bg:#f6f7fb;--card:#fff;--text:#17203a;--muted:#667085;--line:#e4e7f0}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
-  header{background:linear-gradient(135deg,var(--navy),#1d2f66);color:#fff;padding:34px 20px 28px;text-align:center}
+  header{position:relative;background:linear-gradient(135deg,var(--navy),#1d2f66);color:#fff;padding:34px 20px 28px;text-align:center}
+  .top-logo{position:absolute;top:14px;left:14px;width:min(220px,42vw);background:#fff;border-radius:10px;padding:6px 8px}
+  @media(max-width:560px){header{padding-top:86px}.top-logo{width:170px}}
   header h1{margin:0 0 8px;font-size:clamp(26px,6vw,40px)} header p{margin:0;color:#d8def2}
   .badge{display:inline-block;margin-bottom:12px;padding:4px 12px;border:1px solid var(--gold);border-radius:999px;color:#f3d97b;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
   main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
@@ -26,6 +28,7 @@
 </head>
 <body>
 <header>
+  <img class="top-logo logo-preview" data-src="files/sastra-logo.jpg.b64.txt" alt="SASTRA Deemed to be University">
   <span class="badge">FDP</span>
   <h1>FDP Materials Hub</h1>
   <p>All FDP materials in one place — prompts, PDFs, links &amp; session resources.</p>
@@ -84,7 +87,7 @@ async function copyText(btn){
   setTimeout(()=>btn.textContent='Copy prompt',1800);
 }
 fetch('materials.json').then(r=>r.ok?r.json():{}).then(d=>{data={...data,...d};render();loadLogoPreviews();}).catch(render);
-render();
+render();loadLogoPreviews();
 </script>
 </body>
 </html>
