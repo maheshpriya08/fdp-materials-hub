@@ -62,6 +62,7 @@ function render(){
     const items=data[s.id]||[];
     return `<section><h2>${s.title}</h2><p class="sub">${s.sub}</p>${items.length?items.map(it=>itemHtml(s.id,it)).join(''):`<div class="empty">${s.empty}</div>`}</section>`;
   }).join('');
+  loadLogoPreviews();
 }
 async function downloadB64(btn,url,filename){
   btn.textContent='Downloading...';
