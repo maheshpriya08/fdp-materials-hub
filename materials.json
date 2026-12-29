@@ -1,1 +1,22 @@
-{"links":[],"pdfs":[],"prompts":[],"sessions":[]}
+{
+  "prompts": [
+    {
+      "title": "1. Lesson Plan - Master Prompt",
+      "description": "Upload Syllabus + SASTRA Logo only. Copy-paste this prompt in ChatGPT / Meta AI / Gemini.",
+      "text": "LESSON PLAN - Prompt Template\n\nINPUT: Syllabus File Only + SASTRA Logo\nUpload only Syllabus. AI will read Subject, Code, Credits, CO, Units, Topics from file.\n\nHOURS CALCULATION - COMPULSORY\n1 Credit = 15 Hours\nTheory: 11 Hrs | Activities: 2 Hrs | Testing: 1 Hr | Revision: 1 Hr\nExample: 3 Credits = 45 Hrs (33 + 6 + 3 + 3)\n\nMASTER PROMPT - Copy & Paste\nYou are an expert faculty for University Lesson Plan.\nUploaded: Syllabus + SASTRA logo. Use logo in header.\nUse ONLY syllabus content. Fetch credits from file.\n1 Credit = 15 Hours. Divide Theory 11, Activities 2, Testing 1, Revision 1 for every credit.\nGive Topic ID 1.1, 1.2, 2.1... Allot hours topic-wise.\nTotal hours must match exactly.\nTable: S.No | Unit | Topic ID | Topic | Theory | Activity | Testing | Revision | Total | Learning Outcome | Bloom's Level | CO Mapping | Teaching Method | Assessment\nEnd with Unit-wise summary table.\n\nOUTPUT + REVIEW\nDownloadable editable .docx and .xlsx only. Give download link.\nBefore generating, review technical, grammar, spelling, credit / hours calculation, alignment. Correct, then generate.\n\nNEXT STEP\nUse this Lesson Plan Topic ID for Page 2 content creation.\n\nPrepared by: Prof. B. Santhi, SRC, SASTRA, Kumbakonam | shanthi@cse.sastra.edu"
+    },
+    {
+      "title": "2. Four Quadrant Content Creation - User Guide",
+      "description": "How to use: upload Syllabus + Lesson Plan + Ebook + SASTRA Logo once, then give only Topic ID.",
+      "text": "USER GUIDE: Four Quadrant Content Creation\nOne Prompt = Complete Topic Content\n\nUpload Syllabus + Lesson Plan + Ebook + SASTRA Logo once.\nThen give only Topic ID. Get all 9 items in downloadable, editable format.\n\nHOW TO USE IT - 5 STEPS\n1. Open ChatGPT / Meta AI / Gemini\n2. Upload: Syllabus, Lesson Plan, Ebook, SASTRA Logo\n3. Copy-paste Master Prompt (Page 3)\n4. Change Topic ID, Subject, Semester\n5. Download editable files and use directly.\n\nYOU WILL GET 9 ITEMS - EDITABLE FILES\n1. Topic Notes (.docx) 2. Ready PPT (.pptx)\n3. Activities (.docx) 4. Trigger Questions\n5. Summary + Mind Map 6. MCQ with Answers\n7. Bloom's Questions 8. Use Cases\n9. Cheat Sheet (.pdf / .docx)\n\nFOR NEXT TOPIC - TYPE ONLY THIS\nTopic ID: 2.4\nGenerate all 9 items as per master prompt.\n\nIMPORTANT\nUse SASTRA logo in header of all documents and in every PPT slide.\nReview output before giving to students.\n\nPrepared by: Prof. B. Santhi, SRC, SASTRA, Kumbakonam | shanthi@cse.sastra.edu"
+    },
+    {
+      "title": "3. Four Quadrant - Master Prompt",
+      "description": "One prompt = complete topic content. Copy-paste and change Topic ID, Subject, Semester.",
+      "text": "MASTER PROMPT - Copy & Paste\n\nYou are an expert faculty content creator for Four Quadrant e-content.\nUploaded: Syllabus, Lesson Plan, Ebook, SASTRA Logo.\nUse ONLY uploaded files. Use SASTRA logo in header / PPT slides.\n\nTopic ID: [2.3] Subject: [ ] Semester: [ ]\nIdentify Topic Name and Learning Outcomes from Lesson Plan.\nGenerate for this ONE topic:\n1. Detailed Topic Notes 2. Ready-to-use PPT 3. Activities\n4. Trigger Questions 5. Summary + Mind Map 6. MCQ (15)\n7. Bloom's Taxonomy Questions (12) 8. Use Cases (5)\n9. Cheat Sheet for Exam Revision\n\nOUTPUT FORMAT - COMPULSORY\nGive ALL output in downloadable, EDITABLE format only.\nNotes / Activities / MCQ / Questions: .docx file\nPPT: ready-to-use .pptx file, 12-15 slides, 16:9, speaker notes\nCheat Sheet: .docx / .pdf\nDo NOT give only chat text / table. Give download links.\nFile name: TopicID_TopicName\n\nREVIEW BEFORE GENERATING - COMPULSORY\nBefore generating final output, review carefully:\n- Technical correctness as per ebook\n- Grammar and spelling\n- Numeric computations, formulas, units, answers\n- Alignment, headings, numbering, table / slide alignment\n- MCQ answer key and Bloom's level matching\nCorrect all errors, then only generate final files.\n\nPrepared by: Prof. B. Santhi, SRC, SASTRA, Kumbakonam | shanthi@cse.sastra.edu"
+    }
+  ],
+  "pdfs": [],
+  "links": [],
+  "sessions": []
+}
